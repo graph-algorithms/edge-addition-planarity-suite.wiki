@@ -11,5 +11,6 @@ There has been successful technology transfer of this planarity algorithm into o
 * [Boost](http://www.boost.org/) ([bibl](http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/bibliography.html))
 * [LinKnot](http://math.ict.edu.rs:8080/webMathematica/LinkSL/cont.htm) ([bibl](http://math.ict.edu.rs:8080/webMathematica/LinkSL/bibl.htm)),
 * [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](http://magma.maths.usyd.edu.au/magma/htmlhelp/text1707.htm)), 
-* [Nauty](http://cs.anu.edu.au/~bdm/nauty/) ([doc](http://cs.anu.edu.au/~bdm/nauty/nug.pdf)), and 
-* [Sage](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html)).  
+* [Nauty](http://cs.anu.edu.au/~bdm/nauty/) ([doc](http://cs.anu.edu.au/~bdm/nauty/nug.pdf)), 
+* [Sage](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html)), and
+* Hagberg's [Python Wrapper](https://github.com/hagberg/planarity/) for the Edge Addition Planarity Algorithms.  
