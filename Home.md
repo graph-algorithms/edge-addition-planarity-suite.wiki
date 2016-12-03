@@ -13,5 +13,6 @@ There has been successful technology transfer of this planarity algorithm into o
 * [LinKnot](http://math.ict.edu.rs:8080/webMathematica/LinkSL/cont.htm) ([bibl](http://math.ict.edu.rs:8080/webMathematica/LinkSL/bibl.htm)),
 * [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](http://magma.maths.usyd.edu.au/magma/htmlhelp/text1707.htm)), 
 * [Nauty](http://cs.anu.edu.au/~bdm/nauty/) ([doc](http://cs.anu.edu.au/~bdm/nauty/nug.pdf)), 
-* [Sage](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html)), and
-* Hagberg's [Python Wrapper](https://github.com/hagberg/planarity/).  
+* [Sage](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html)),
+* Hagberg's [Python Wrapper](https://github.com/hagberg/planarity/), and
+* Gleich's [MatLab Wrapper](https://github.com/dgleich/matlab-bgl/blob/master/boyer_myrvold_planarity_test.m).  
