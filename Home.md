@@ -4,9 +4,9 @@ This source code project provides a library for implementing graph algorithms as
 * a method for [drawing planar graphs](http://dx.doi.org/10.1007/11618058_47) using visibility representations (as well as an ascii art renderer)
 * an outerplanar graph embedder and outerplanar obstruction isolator
 * a number of [subgraph homeomorphism search algorithms](http://dx.doi.org/10.7155/jgaa.00268)
-* several useful low-level methods, including graph DFS, lowpoint, and planar embedding face traversal.
+* several useful low-level methods, such as graph depth first search (DFS), lowpoint, and planar embedding face traversal.
 
-There has been successful technology transfer of this planarity algorithm into other projects, including:
+There has been successful technology transfer into other projects this project's code or algorithms, including:
 
 * [Debian Linux](https://www.debian.org/) ([doc](https://packages.qa.debian.org/e/edge-addition-planarity-suite.html))
 * [Boost](http://www.boost.org/) ([bibl](http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/bibliography.html))
