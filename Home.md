@@ -2,7 +2,7 @@ This source code project provides a library for implementing graph algorithms as
 
 * the core [Edge Addition Planarity Algorithm](http://dx.doi.org/10.7155/jgaa.00091) (combinatorial planar graph embedder and planarity obstruction isolator)
 * a method for [drawing planar graphs](http://dx.doi.org/10.1007/11618058_47) using visibility representations (as well as an ascii art renderer)
-* an outerplanar graph embedder and outerplanar obstruction isolator
+* an [outerplanar graph embedder and outerplanar obstruction isolator](http://dx.doi.org/10.7155/jgaa.00268)
 * a number of [subgraph homeomorphism search algorithms](http://dx.doi.org/10.7155/jgaa.00268)
 * several useful low-level methods, such as graph depth first search (DFS), lowpoint, and planar embedding face traversal.
 
