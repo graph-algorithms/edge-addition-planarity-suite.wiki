@@ -9,6 +9,7 @@ This source code project provides a library for implementing graph algorithms as
 There has been successful technology transfer into other projects this project's code or algorithms, including:
 
 * [Debian Linux](https://www.debian.org/) ([doc](https://packages.qa.debian.org/e/edge-addition-planarity-suite.html))
+* [Open Graph Drawing Framework](https://ogdf.uos.de/) ([doc](https://ogdf.uos.de/wp-content/uploads/2019/04/ogdf.pdf))
 * [Boost](http://www.boost.org/) ([bibl](http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/bibliography.html))
 * [LinKnot](http://math.ict.edu.rs:8080/webMathematica/LinkSL/cont.htm) ([bibl](http://math.ict.edu.rs:8080/webMathematica/LinkSL/bibl.htm)),
 * [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](http://magma.maths.usyd.edu.au/magma/htmlhelp/text1707.htm)), 
