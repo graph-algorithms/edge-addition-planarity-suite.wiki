@@ -78,7 +78,7 @@ Before this implementation was optimized with 1-based array indexing, an earlier
 
 When the source code is compiled in the default 1-based configuration, input text files containing graphs in the adjacency list format can use both 1-based and the older 0-based numbering for vertices. The _samples_ directory contains several input test files in both formats, such as _Petersen.txt_ (1-based) and _Petersen.0-based.txt_. The application method `runSpecificGraphTests()` in `planarityCommandLine.c` is invoked in response to the command-line `planarity.exe -test`, and it runs the quick regression tests on both the 1-based and the 0-based  test files in the _samples_ directory when the source code is compiled in the default 1-based configuration.
 
-The graph API includes methods that immunize vertex and edge iteration loops from changes between 1-based and 0-based array indexing. See _Introduction to the Graph API_ below for further details.
+The graph API includes methods that immunize vertex and edge iteration loops from changes between 1-based and 0-based array indexing. See [Introduction to the Graph API](https://github.com/graph-algorithms/edge-addition-planarity-suite/wiki#introduction-to-the-graph-api) below for further details.
 
 ## The Default Edge Limit and How to Change It
 
