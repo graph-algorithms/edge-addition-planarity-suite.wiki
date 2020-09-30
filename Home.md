@@ -62,9 +62,13 @@ The core planarity algorithm can be augmented to solve several planarity-related
 
 # Compile-Time Parameters of the Library
 
+## Public API Methods and Definitions (versus Non-Public Methods)
+
+The convention used in the source code to indicate a public API method is to prefix its name with `gp` (graph public) and then an underscore (see `graph.h`). Non-public methods have a leading underscore but not the `gp` prefix. To optimize performance, several public API methods that perform low-level graph operations are defined to be inline (see `graphStructure.h`). 
+ 
 ## Speed Macros
 
-By default, the source code is configured to provide several public API methods as inline (i.e. speed macros) in release mode compilation and as function calls in the debug compilation. This behavior can be changed by amending the `SPEED_MACROS` definition in `appconst.h`.
+By default, several public API methods are provided as inline definitions in release mode compilation and as function calls in the debug compilation. This enables optimal performance in release mode and facilitates isolating and stepping into the code with a debugger. This behavior can be changed by amending the `SPEED_MACROS` definition in `appconst.h`.
 
 ## Optimization of 1-Based Array Indexing
 
