@@ -159,8 +159,8 @@ A set of embedding flags is available to help control the specific planarity-rel
 * `EMBEDFLAGS_OUTERPLANAR` for outerplanarity testing, embedding, and obstruction isolation;
 * `EMBEDFLAGS_DRAWPLANAR` to execute an extension function set that enables `gp_Embed()` to calculate a visibility representation and a textual rendering of a planar graph;
 * `EMBEDFLAGS_SEARCHFORK23` to execute an extension function set that enables `gp_Embed()` to determine if a graph contains a subgraph homeomorphic to K<sub>2,3</sub> and, if so, returns it;
-* `EMBEDFLAGS_SEARCHFORK4` to enable an extension that enables `gp_Embed()` to determine if a graph contains a subgraph homeomorphic to K<sub>4</sub> and, if so, returns it.
-* `EMBEDFLAGS_SEARCHFORK33` to execute an extension function set that enables `gp_Embed()` to determine if a graph contains a subgraph homeomorphic to K<sub>3,3</sub> and, if so, returns it; and
+* `EMBEDFLAGS_SEARCHFORK4` to enable an extension that enables `gp_Embed()` to determine if a graph contains a subgraph homeomorphic to K<sub>4</sub> and, if so, returns it; and
+* `EMBEDFLAGS_SEARCHFORK33` to execute an extension function set that enables `gp_Embed()` to determine if a graph contains a subgraph homeomorphic to K<sub>3,3</sub> and, if so, returns it.
 
 The method `SpecificGraph()` in `planaritySpecificGraph.c` expresses a variation of this high-level pattern with a few notable differences:
 
