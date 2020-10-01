@@ -82,7 +82,7 @@ The graph API includes methods that immunize vertex and edge iteration loops fro
 
 ## The Default Edge Limit and How to Change It
 
-As a default that is easy to override at compile-time and at run-time, a graph with _N_ vertices may have up to _3N_ edges. This ensures that, by default, planarity-related algorithms operate in _O(N)_ time even on dense graphs with more than _O(N)_ edges. For other graph  algorithms, a different edge limit may be preferred. At compile-time, an alternative factor of _N_ other than 3 can be set by changing the constant `DEFAULT_EDGE_LIMIT` in `graphStructures.h`. However, it is easier to set any alternative edge limit (not just a factor of _N_) at run-time by using `gp_EnsureArcCapacity()`. The term _arc_ is used because each edge is represented by two arc nodes, one in each of the adjacency lists of each of the two vertices incident with the edge. For example, the arc limit can be set so that all edges of a complete graph on _N_ vertices can be fully represented. 
+As a default that is easy to override at compile-time and at run-time, a graph with _N_ vertices may have up to _3N_ edges. This ensures that, by default, planarity-related algorithms operate in _O(N)_ time even on dense graphs with more than _O(N)_ edges. For other graph  algorithms, a different edge limit may be preferred. At compile-time, an alternative factor of _N_ other than 3 can be set by changing the constant `DEFAULT_EDGE_LIMIT` in `graphStructures.h`. However, it is easier to set any alternative edge limit (not just a factor of _N_) at run-time by using `gp_EnsureArcCapacity()`. The term _arc_ is used because each edge is represented by two arc records, one in each of the adjacency lists of each of the two vertices incident with the edge. For example, the arc limit can be set so that all edges of a complete graph on _N_ vertices can be fully represented. 
 
 # Introduction to the Graph API
 
@@ -113,7 +113,7 @@ The main vertex array `V` in the graph data structure is created to contain _2N_
 
 ## Edge Array Iteration and Adjacency List Iteration
 
-Each edge of a graph is represented by a pair of _arc_ records stored consecutively in edge array _E_ in the graph data structure. By using array indices as pointers, the arcs are arranged into doubly linked lists called adjacency lists, which are are associated with vertices in a manner described below. Since an edge (_v_, _w_) has endpoints _v_ and _w_, the adjacency list of vertex _v_ contains an arc node indicating vertex _w_, and the adjacency list of _w_ contains the _twin arc_ that indicates the index of vertex _v_.
+Each edge of a graph is represented by a pair of _arc_ records stored consecutively in edge array _E_ in the graph data structure. By using array indices as pointers, the arcs are arranged into doubly linked lists called adjacency lists, which are are associated with vertices in a manner described below. Since an edge (_v_, _w_) has endpoints _v_ and _w_, the adjacency list of vertex _v_ contains an arc record indicating vertex _w_, and the adjacency list of _w_ contains the _twin arc_ that indicates the index of vertex _v_.
 
 To process all edges incident to a vertex _v_, a loop can be used to iterate _v_'s adjacency list. To continue the example in the prior example, we can take a look at the loop construct in the implementation of `gp_GetVertexOutDegree()` that is in `graphUtils.c`:
 
