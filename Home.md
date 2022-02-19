@@ -49,6 +49,7 @@ There are a number of supporting data structures and methods, as follows:
 * Graph Reading/Writing (`graphIO.c`) 
 * List Collection Data Structure (`listcoll.c`, `listcoll.h`)
 * Stack Data Structure (`stack.c`, `stack.h`)
+* String Buffer Data Structure (`strbuf.c`, `strbuf.h`)
 * Check Correctness of Core and Extension Algorithm Outputs (`graphTests.c`)
 * Extension Mechanism (`graphExtensions.c`, `graphExtensions.h`, `graphExtensions.private.h`, `graphFunctionTable.h`)
 
