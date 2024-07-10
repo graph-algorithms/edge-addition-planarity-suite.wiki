@@ -53,7 +53,7 @@ You must have:
     ```
     python3 planarity_leaks_orchestrator.py -p ../../../Debug/planarity >/dev/null 2>&1
     ```
-    This will run all `enabled` jobs on the `planarity` executable specified after `-p` (if you exclude `-p`, defaults to `Release/planarity`, which assumes you have compiled the `planarity` executable from your VSCode development environment (see #16 and #54)
+    This will run all `enabled` jobs on the `planarity` executable specified after `-p` (if you exclude `-p`, defaults to `Release/planarity`, which assumes you have compiled the `planarity` executable from your VSCode development environment (see [#16 - Adding VSCode support to enable debugging](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/16) and [#54 - Create release and debug builds on supported platforms and gather timing info](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/54))
     _**N.B.**_ It is recommended to "throw away" console output by piping to `>/dev/null 2>&1` so that you don't clutter your terminal; the `leaks` logs are still output to subdirectories of the `output_dir`
 
 <details>
