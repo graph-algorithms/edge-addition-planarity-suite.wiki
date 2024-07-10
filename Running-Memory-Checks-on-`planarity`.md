@@ -1,0 +1,135 @@
+# Introduction
+
+After the completion of [#10 - Support .g6 file format](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/10), specifically in [#22 - Support testing an algorithm on all graphs in a .g6 file](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/22), the `TestAllGraphs` functionality was restored. [#49 - Use and fine tune the test all graphs capability](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/49) entailed further refinement and expansion; in particular, [#65 - Create a Test Table Generator program](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65) allowed us to create new versions of the tables for `N=11` to reproduce the results produced by previous versions of the `edge-addition-planarity-suite`. This revealed an issue with the `K_{3, 3}` search graph algorithm extension, detailed in [#42 - Investigate Operation of `K_{3,3}` Search Implementation](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42), which motivated [#59 - Create Inventory of and then Fix Any Memory Leak and Memory Overrun Issues](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/59) as a way to identify possible root causes of this issue.
+
+# Automating memory checking on MacOS using `leaks`
+
+The `planarity_leaks_orchestrator.py` in the `TestSupport/planaritytesting/leaksorchestrator` subpackage automates using the [`leaks`](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/ManagingMemory/Articles/FindingLeaks.html) utility available on MacOS to check various `planarity` endpoints for memory issues, currently:
+* `RandomGraphs` - `planarity -r [-q] C K N`
+* `RandomMaxPlanarGraphGenerator` - `planarity -rm [-q] N O [O2]`
+* `SpecificGraph` - `planarity -s [-q] C I O [O2]`
+* `RandomNonplanarGraphGenerator` - `planarity -rn [-q] N O [O2]`
+* `TransformGraph` - `planarity -t [-q] -t(gam) I O`
+* `TestAllGraphs` - `planarity -t [-q] C I O`
+
+Where:
+* `N` corresponds to the desired graph order,
+* `K` corresponds to the number of graphs to generate
+* `I` corresponds to the graph input file
+  * _**N.B.**_ `TestAllGraphs` only supports `.g6` infiles, where `SpecificGraph` and `TransformGraph` may accept other graph input formats
+* `O` and `O2` corresponds to the output file(s) to which the results of the command shall be written
+* `C` corresponds to one of:
+  * Planar embedding and Kuratowski subgraph isolation (`-p`)
+  * Planar graph drawing by visibility representation (`-d`)
+  * Outerplanar embedding and obstruction isolation (`-o`)
+  * Search for subgraph homeomorphic to `K_{2,3}` (`-2`)
+  * Search for subgraph homeomorphic to `K_{3,3}` (`-3`)
+  * Search for subgraph homeomorphic to `K_4` (`-4`)
+
+## Preconditions
+
+You must have:
+* Python 3.12 installed,
+* Be running on MacOS 14.5+
+* Have Xcode command line tools installed, including `clang`
+* Have access to the `leaks` and `script` commands
+* Have compiled the `edge-addition-planarity-suite` with `-g` compiler flag and preferably without `-O<optimization level>` (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/59#issuecomment-2190017861) for why)
+  * _**N.B.**_ If you choose `-p Debug/planarity`, you'll have to comment out [lines 76-79](https://github.com/graph-algorithms/edge-addition-planarity-suite/blob/master/c/planarityCommandLine.c#L76) in `commandLine()` of `c/planarityCommandLine.c` and recompile, otherwise the processes will hang waiting for a character. This was added to keep the terminal window open when debugging in VSCode (see [this commit](https://github.com/graph-algorithms/edge-addition-planarity-suite/commit/8183f9bec5d72dee560c97e401002e95184c3ba3#diff-0c4333a2998c9e3bfd8461ddd0935c68da058b9b143e6fcb6bfaad740e0d9f0f))
+
+## How to run the `PlanarityLeaksOrchestrator`
+
+1. First, one must generate the default configuration for the `PlanarityLeaksOrchestrator` using the `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config_manager.py`:
+    ```
+    python3 planarity_leaks_config_manager.py
+    ```
+2.  Modify the default config in `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config.ini` so that:
+    * The jobs you wish to run have `enabled` set to `True`,
+    * For `RandomGraphs`, `SpecificGraph`, and `TestAllGraphs` jobs, you specify the `commands_to_run` as a comma-separated list, some subset of `p, d, o, 2, 3, 4`
+      * Leaving `commands_to_run` empty means you default to running *all* the various algorithm command specifiers 
+    * For `SpecificGraph`, `TransformGraph`, and `TestAllGraphs` jobs, specify an `infile_path` corresponding to a `.g6` graph input file
+    * For `TransformGraph` job, you specify the `output_formats_to_test` as a comma-separated list, some subset of `g, a, m`
+      * Leaving `output_formats_to_test` empty means you default to transforming your input graph to each of the possible output formats
+3. Run the `planarity_leaks_orchestrator.py` as a script; for example, running from within `cwd = TestSupport/planaritytesting/leaksorchestrator/`: 
+    ```
+    python3 planarity_leaks_orchestrator.py -p ../../../Debug/planarity >/dev/null 2>&1
+    ```
+    This will run all `enabled` jobs on the `planarity` executable specified after `-p` (if you exclude `-p`, defaults to `Release/planarity`, which assumes you have compiled the `planarity` executable from your VSCode development environment (see #16 and #54)
+    _**N.B.**_ It is recommended to "throw away" console output by piping to `>/dev/null 2>&1` so that you don't clutter your terminal; the `leaks` logs are still output to subdirectories of the `output_dir`
+
+<details>
+<summary>-h output for planarity_leaks_orchestrator.py</summary>
+
+```
+% python3 planarity_leaks_orchestrator.py -h
+usage: python planarity_leaks_orchestrator.py [options]
+
+Planarity leaks analysis
+Automates runs of leaks on MacOS to identify memory issues for the following:
+- Random graphs with one small graph,
+- Random max planar graph generator,
+- Random nonplanar graph generator,
+- Specific Graph (will only run on first graph in input file)
+- Graph Transformation tool
+- Test All Graphs
+
+	N.B. One must run the planarity_leaks_config_manager.py script, and update default configuration values. For example, you must provide an infile_name for the SpecificGraph job, and any jobs you wish to run must have 'enabled' set to True.
+
+If an output directory is specified, a subdirectory will be created to contain the results:
+	{output_dir}/{test_timestamp}/
+If an output directory is not specified, defaults to:
+	TestSupport/results/planarity_leaks_orchestrator/{test_timestamp}/
+
+options:
+  -h, --help            show this help message and exit
+  -p PATH_TO_PLANARITY_EXECUTABLE, --planaritypath PATH_TO_PLANARITY_EXECUTABLE
+                        Must be a path to a planarity executable that was compiled with -g; defaults to:
+                        	{planarity_project_root}/Release/planarity
+  -c PATH_TO_CONFIG_FILE, --configfile PATH_TO_CONFIG_FILE
+                        Optional path to planarity leaks orchestrator config file;defaults to:
+                        	{planarity_project_root}/TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config.ini
+  -o DIR_FOR_RESULTS, --outputdir DIR_FOR_RESULTS
+                        If no output directory provided, defaults to
+                        	{planarity_project_root}/TestSupport/results/planarity_leaks_orchestrator/
+```
+</details>
+
+# Adding memory checks for new `planarity` endpoints
+
+One must ensure that no memory issues have been introduced after adding a new graph algorithm endpoint to `planarity` or modifying existing application code. It is desirous one make the following changes to `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config_manager.py` and `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_orchestrator.py`, _**which should accompany the other changes in your PR**_.
+
+## Updating default `planarity_leaks_config.ini` generated by `planarity_leaks_config_manager.py`
+
+The `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config_manager.py` script is used to generate `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config.ini`, which is consumed by the `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_orchestrator.py` to indicate the parameters for your new job.
+
+1. In `planarity_leaks_config_manager.py`, add a new function:
+    ```
+    def initialize_test_<FUNCTION TO TEST>(config_path: Path) -> None:
+        <FUNCTION TO TEST>_config = configparser.ConfigParser()
+        <FUNCTION TO TEST>_config.read(config_path)
+
+        <FUNCTION TO TEST>_config["<JOB NAME>"] = {
+            "enabled": "False",
+            "perform_full_analysis": "True",
+            <OTHER REQUIRED PARAMETERS>
+        }
+
+        with open(config_path, "w", encoding="utf-8") as config_file:
+            <FUNCTION TO TEST>_config.write(config_file)
+    ```
+    Where `<OTHER REQUIRED PARAMETERS>` are key-value pairs corresponding to parameters required for your new job in `planarity_leaks_orchestrator.py`. For example, `test_random_graphs` requires `num_graphs`, `order`, and `commands_to_run`.
+    * _**N.B.**_ It is recommended that you leave lists empty and default to running jobs for all possible values; e.g. leaving `commands_to_run` empty means one wants to run a given `planarity` endpoint with all algorithm command specifiers `p, d, o, 2, 3, 4` by default. 
+2. Invoke your new function within `def initialize_planarity_leaks_orchestrator_config(config_path: Path) -> None` so that when one runs the script from the command line, configuration for your new job will be written to `planarity_leaks_config.ini`
+
+## Adding function to `PlanarityLeaksOrchestrator` class in `planarity_leaks_orchestrator.py`
+
+When `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_orchestrator.py` is run as a script from the command line, it uses the `configparser` module to read the values from the config file specified by command line parameter `-c` (defaults to `TestSupport/planaritytesting/leaksorchestrator/planarity_leaks_config.ini`). We iterate over the `configparser.ConfigParser().sections()` (one section per job), and read the expected values before invoking the corresponding function within the `PlanarityLeaksOrchestrator` class.
+
+1. In the `PlanarityLeaksOrchestrator` class, add your new function:
+    ```
+    def test_<SNAKE-CASE PLANARITY ENDPOINT NAME>(self, <OTHER PARAMETERS>) -> None:
+        ...
+    ```
+    If you wish to run the same `planarity` endpoint with multiple values (e.g. contents of list `commands_to_run`), it is recommended that you create an "internal" function `_test_<SNAKE-CASE PLANARITY ENDPOINT NAME>()` that you call using `starmap_async()` on a `multiprocessing` pool which will set up the `args` required for your `leaks` run, and calls `_run_leaks()`
+2. In the body of the `if __name__ == "__main__":` conditional within the loop to iterate over each `section` in the `configparser.ConfigParser()` initialized from the contents of the file corresponding to the `config_file` `Path`, add an `elif` statement with your `<JOB NAME>`. Inside this scope, extract the values from the config using `configparser`'s builtin converters, such as `getint()` and `getboolean()`, or the custom `getlist()` converter defined in this project.
+
+_**N.B.**_ If your config contains more exotic types, you'll need to implement your own `converter` for handling parsing the config file and add it to the `converters` `kwargs` in both `planarity_leaks_config_manager.py` and `planarity_leaks_orchestrator.py` instantiations of `configparser.ConfigParser()`; see [`configparser` - Customizing Parser Behaviour](https://docs.python.org/3/library/configparser.html#customizing-parser-behaviour) and various [StackOverflow answers](https://stackoverflow.com/a/53274707/5456879)
