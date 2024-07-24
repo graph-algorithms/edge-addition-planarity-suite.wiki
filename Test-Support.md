@@ -77,7 +77,11 @@ n5.m2.g6		n5.m6.g6
 
 # Orchestrating calls to `planarity` Test All Graphs
 
-[#62](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/62) was also introduced in [#63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) and subsequently revised in [#74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74). The `planarity_testAllGraphs_orchestrator.py` follows the same pattern as `graph_generation_orchestrator.py` in leveraging the `multiprocessing` and `subprocess` Python modules to call an executable, in this case to call the `planarity` executable with parameterization 
+[#62](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/62) was also introduced in [#63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) and subsequently revised in [#74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74). The `planarity_testAllGraphs_orchestrator.py` follows the same pattern as `graph_generation_orchestrator.py` in leveraging the `multiprocessing` and `subprocess` Python modules to call an executable, in this case to call the `planarity` executable with parameterization:
+
+```
+planarity -t {command} {infile} {outfile}
+```
 
 ## Script Requirements
 
