@@ -1,13 +1,18 @@
 # Introduction
 After the completion of [#10](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/10), specifically in [#22](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/22), the `TestAllGraphs` functionality was restored. [#49](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/49) entailed further refinement and expansion, including the automation of various workflows. The `TestSupport` directory contains the `planaritytesting` Python package, which is comprised of modules that provide this automation support.
 
+## Global Requirements
+1. Python 3.12+ must be installed on the system; this can be verified from the command line using `python --version` or `python3 --version`.
+2. Download and install [`Nauty`](https://pallini.di.uniroma1.it/#howtogetit) so that you have a correctly configured instance of the `geng` executable
+
+__**N.B.**__ All usage examples are with `cwd` as `edge-addition-planarity-suite/TestSupport/planaritytesting/`
+
 # Orchestrating `.g6` file generation
 
 [#61](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/61) was satisfied by [#63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63), which introduced the first iteration of the `graph_generation_orchestrator.py` script. This script uses the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) and [`subprocess`](https://docs.python.org/3/library/subprocess.html) modules to to create a pool of threads (specifically the number of threads is how many cores the PC on which you are running the script has) and to run a blocking process on each thread that calls the Nauty `geng` executable appropriate parameterization so that for the desired graph order, the graphs for each possible edgecount are output to separate files. This script was subsequently revised in [#74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74).
 
-## Preconditions
-
-* Download and install [`Nauty`](https://pallini.di.uniroma1.it/#howtogetit) so that you have a correctly configured instance of the `geng` executable
+## Script Requirements
+* Correctly configured Nauty `geng` executable
 
 ## Usage
 
@@ -37,32 +42,44 @@ options:
 <details>
 <summary>Example runs of graph_generation_orchestrator.py</summary>
 
+One must specify at least the desired order of generated graphs using `-n`. The default output directory is within `TestSupport/results/graph_generation_orchestrator/`:
 ```
-wbkboyer@Wandas-MBP planaritytesting % pwd
-/Users/wbkboyer/git/edge-addition-planarity-suite-fork/TestSupport/planaritytesting
-wbkboyer@Wandas-MBP planaritytesting % python3 graph_generation_orchestrator.py -g ../../../nauty/geng -n 5 -o ~/graphs
-wbkboyer@Wandas-MBP planaritytesting % ls ~/graphs/5
+% python3 graph_generation_orchestrator.py -g ../../../nauty/geng -n 5           
+% ls ../results/graph_generation_orchestrator/5
 n5.m0.g6	n5.m2.g6	n5.m5.g6	n5.m8.g6
 n5.m1.g6	n5.m3.g6	n5.m6.g6	n5.m9.g6
 n5.m10.g6	n5.m4.g6	n5.m7.g6
+```
 
-...
-
-wbkboyer@Wandas-MBP planaritytesting % python3 graph_generation_orchestrator.py -g ../../../nauty/geng -n 5           
-wbkboyer@Wandas-MBP planaritytesting % ls ../results/graph_generation_orchestrator/5
+If you choose to override the `output_dir` using `-o` flag:
+```
+% python3 graph_generation_orchestrator.py -g ../../../nauty/geng -n 5 -o ~/graphs
+% ls ~/graphs/5
 n5.m0.g6	n5.m2.g6	n5.m5.g6	n5.m8.g6
 n5.m1.g6	n5.m3.g6	n5.m6.g6	n5.m9.g6
 n5.m10.g6	n5.m4.g6	n5.m7.g6
-
 ```
 
+To generate canonical `.g6` output files, use the `-l` flag:
+```
+% python3 graph_generation_orchestrator.py -g ../../../nauty/geng -n 5 -l
+(virtualenv) wbkboyer@Wandas-MBP planaritytesting % ls ../results/graph_generation_orchestrator/5
+n5.m0.canonical.g6	n5.m3.canonical.g6	n5.m7.canonical.g6
+n5.m0.g6		n5.m3.g6		n5.m7.g6
+n5.m1.canonical.g6	n5.m4.canonical.g6	n5.m8.canonical.g6
+n5.m1.g6		n5.m4.g6		n5.m8.g6
+n5.m10.canonical.g6	n5.m5.canonical.g6	n5.m9.canonical.g6
+n5.m10.g6		n5.m5.g6		n5.m9.g6
+n5.m2.canonical.g6	n5.m6.canonical.g6
+n5.m2.g6		n5.m6.g6
+```
 </details>
 
-# Orchestrating calls to `planarity` Test All Graphs functionality
+# Orchestrating calls to `planarity` Test All Graphs
 
 [#62](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/62) was also introduced in [#63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) and subsequently revised in [#74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74). The `planarity_testAllGraphs_orchestrator.py` follows the same pattern as `graph_generation_orchestrator.py` in leveraging the `multiprocessing` and `subprocess` Python modules to call an executable, in this case to call the `planarity` executable with parameterization 
 
-## Prerequisites
+## Script Requirements
 
 1. The compiled `planarity` executable
 2. The results of having run the `graph_generation_orchestrator.py` for the graph orders for which you wish to run all supported graph algorithms
@@ -70,7 +87,7 @@ n5.m10.g6	n5.m4.g6	n5.m7.g6
 ## Usage
 
 <details>
-<summary>graph_generation_orchestrator.py help message</summary>
+<summary>planarity_testAllGraphs_orchestrator.py help message</summary>
 
 ```
 % python3 planarity_testAllGraphs_orchestrator.py -h
@@ -102,12 +119,11 @@ options:
 </details>
 
 <details>
-<summary>Example runs of planarity_testAllGraphs_orchestrator.py</summary>
+<summary>Example run of planarity_testAllGraphs_orchestrator.py</summary>
 
+One must specify at least the desired order of generated graphs using `-n`. The default input directory is `TestSupport/results/graph_generation_orchestrator/{order}`, and the default output directory is `TestSupport/results/planarity_testAllGraphs_orchestrator/`, under which a subdirectory labelled with the chosen graph order is created and to which files are output:
 ```
 % python3 planarity_testAllGraphs_orchestrator.py -p ../../Release/planarity -n 5
-% ls ../results/planarity_testAllGraphs_orchestrator/5
-2	3	4	d	o	p
 % ls ../results/planarity_testAllGraphs_orchestrator/5/2
 n5.m0.2.out.txt		n5.m3.2.out.txt		n5.m7.2.out.txt
 n5.m1.2.out.txt		n5.m4.2.out.txt		n5.m8.2.out.txt
@@ -118,13 +134,217 @@ FILENAME="n5.m7.g6" DURATION="0.000"
 -2 4 2 2 SUCCESS
 ```
 
+If you specify an input directory other than the default, if the name of the directory is an integer, it must match the value you specified for the graph order (i.e. `-n` flag) because validation is done to ensure the input directory has the expected contents:
+```
+% python3 planarity_testAllGraphs_orchestrator.py -p ../../Release/planarity -n 5 -i ~/graphs/5 -o ~/planarity_testAllGraphs_output
+% ls ~/planarity_testAllGraphs_output/5
+2	3	4	d	o	p
+% ls ~/planarity_testAllGraphs_output/5/3
+n5.m0.3.out.txt		n5.m3.3.out.txt		n5.m7.3.out.txt
+n5.m1.3.out.txt		n5.m4.3.out.txt		n5.m8.3.out.txt
+n5.m10.3.out.txt	n5.m5.3.out.txt		n5.m9.3.out.txt
+n5.m2.3.out.txt		n5.m6.3.out.txt
+% cat ~/planarity_testAllGraphs_output/5/2/n5.m7.2.out.txt
+FILENAME="n5.m7.g6" DURATION="0.000"
+-2 4 2 2 SUCCESS
+```
+
+To run `planarity` Test All Graphs on canonical `.g6` files, you must use the `-l` flag; only files with names like `n{order}.m{num_edges}.canonical.g6` will be included in the run, and output files will have filenames of the form `n{order}.m{num_edges}.canonical.{command}.out.txt`
+```
+% python3 planarity_testAllGraphs_orchestrator.py -p ../../Release/planarity -n 5 -l
+% ls ../results/planarity_testAllGraphs_orchestrator/5/2
+n5.m0.2.out.txt			n5.m4.canonical.2.out.txt
+n5.m0.canonical.2.out.txt	n5.m5.2.out.txt
+n5.m1.2.out.txt			n5.m5.canonical.2.out.txt
+n5.m1.canonical.2.out.txt	n5.m6.2.out.txt
+n5.m10.2.out.txt		n5.m6.canonical.2.out.txt
+n5.m10.canonical.2.out.txt	n5.m7.2.out.txt
+n5.m2.2.out.txt			n5.m7.canonical.2.out.txt
+n5.m2.canonical.2.out.txt	n5.m8.2.out.txt
+n5.m3.2.out.txt			n5.m8.canonical.2.out.txt
+n5.m3.canonical.2.out.txt	n5.m9.2.out.txt
+n5.m4.2.out.txt			n5.m9.canonical.2.out.txt
+```
+
 </details>
 
 # Test Table Generation
 
 [#65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65) introduced the `TestTableGenerator`, which compiles the `planarity` Test All Graphs results for a given graph order and algorithm command specifier.
 
-__MORE INFO COMING SOON__
+## Script Requirements
+* Run `planarity_testAllGraphs_orchestrator.py` to generate the `planarity` Test All Graphs output files for a given graph order and for all algorithm command specifiers
+  * __**N.B.**__ Make note of the output directory that you used; the input directory for the `TestTableGenerator` should be 
+    ```
+    {planarity_testAllGraphs_output_dir}/{order}/{command}`
+    ```
+    And will contain files with names of the form `n{order}.m{num_edges}.{command}.out.txt`
+
+## Usage
+
+<details>
+<summary>test_table_generator.py help message</summary>
+
+```
+ % python3 test_table_generator.py -h
+usage: python test_table_generator.py [options]
+
+Test Table Generator
+Tabulates results from output files produced by planarity's Test All Graphs functionality.
+
+Expects to be given an input directory containing only the output files produced by running planarity's Test All Graphs for a specific algorithm.
+
+Preferably, this will be the output from having run the Planarity Orchestrator, and will have a path of the form:
+	{parent_dir}/{order}/{command}/
+And will contain files with the full path:
+	{parent_dir}/{order}/{command}/n{order}.m{numEdges}(.makeg)?(.canonical)?.{command}.out.txt
+
+Will output one file per graph algorithm containing the tabulated data compiled from the planarity Test All Graphs output files:
+	{output_dir}/n{order}.mALL(.makeg)?(.canonical)?.{command}.out.txt
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_DIR, --inputdir INPUT_DIR
+  -o OUTPUT_DIR, --outputdir OUTPUT_DIR
+  -c ALGORITHM_COMMAND, --command ALGORITHM_COMMAND
+                        One of (pdo234); defaults to '3'
+  -n ORDER, --order ORDER
+                        Order of graphs for which you wish to compile results of having run planarity with given command specifier. Defaults to N = 11
+  -l, --canonicalfiles  Planarity output files must contain 'canonical' in name
+  -m, --makegfiles      Planarity output files must contain 'makeg' in name
+```
+
+</details>
+
+<details>
+<summary>Example run of test_table_generator.py</summary>
+
+Using defaults based on `-c` and `-n` flags:
+```
+% python3 test_table_generator.py -c 3 -n 5
+% cat ./TestSupport/tables/5/n5.mALL.3.out.txt
+| Input filename | # Edges | # Graphs | # OK | # NONEMBEDDABLE |Error flag| Duration |
+|================|=========|==========|======|=================|==========|==========|
+|n5.m0.g6        |0        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m1.g6        |1        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m2.g6        |2        |2         |2     |0                |SUCCESS   |0.0       |
+|n5.m3.g6        |3        |4         |4     |0                |SUCCESS   |0.0       |
+|n5.m4.g6        |4        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m5.g6        |5        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m6.g6        |6        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m7.g6        |7        |4         |4     |0                |SUCCESS   |0.0       |
+|n5.m8.g6        |8        |2         |2     |0                |SUCCESS   |0.0       |
+|n5.m9.g6        |9        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m10.g6       |10       |1         |1     |0                |SUCCESS   |0.0       |
+|================|=========|==========|======|=================|==========|==========|
+|TOTALS                    |34        |34    |0                |11        |0.0       |
+```
+
+If you specify the `input_dir` using `-i` and to override the `output_dir` using `-o`:
+```
+% python3 test_table_generator.py -i ~/planarity_testAllGraphs_output/5/3 -o ~/planarity_tables
+% cat ~/planarity_tables/5/n5.mALL.3.out.txt 
+| Input filename | # Edges | # Graphs | # OK | # NONEMBEDDABLE |Error flag| Duration |
+|================|=========|==========|======|=================|==========|==========|
+|n5.m0.g6        |0        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m1.g6        |1        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m2.g6        |2        |2         |2     |0                |SUCCESS   |0.0       |
+|n5.m3.g6        |3        |4         |4     |0                |SUCCESS   |0.0       |
+|n5.m4.g6        |4        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m5.g6        |5        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m6.g6        |6        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m7.g6        |7        |4         |4     |0                |SUCCESS   |0.0       |
+|n5.m8.g6        |8        |2         |2     |0                |SUCCESS   |0.0       |
+|n5.m9.g6        |9        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m10.g6       |10       |1         |1     |0                |SUCCESS   |0.0       |
+|================|=========|==========|======|=================|==========|==========|
+|TOTALS                    |34        |34    |0                |11        |0.0       |
+```
+
+If you wish to generate the test tables for canonical `.g6` files, you must use the `-l` flag:
+```
+% python3 test_table_generator.py -n 5 -c 3 -l
+(virtualenv) wbkboyer@Wandas-MBP planaritytesting % cat ../tables/5/n5.mALL.canonical.3.out.txt
+|   Input filename    | # Edges | # Graphs | # OK | # NONEMBEDDABLE |Error flag| Duration |
+|=====================|=========|==========|======|=================|==========|==========|
+|n5.m0.canonical.g6   |0        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m1.canonical.g6   |1        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m2.canonical.g6   |2        |2         |2     |0                |SUCCESS   |0.0       |
+|n5.m3.canonical.g6   |3        |4         |4     |0                |SUCCESS   |0.0       |
+|n5.m4.canonical.g6   |4        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m5.canonical.g6   |5        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m6.canonical.g6   |6        |6         |6     |0                |SUCCESS   |0.0       |
+|n5.m7.canonical.g6   |7        |4         |4     |0                |SUCCESS   |0.0       |
+|n5.m8.canonical.g6   |8        |2         |2     |0                |SUCCESS   |0.0       |
+|n5.m9.canonical.g6   |9        |1         |1     |0                |SUCCESS   |0.0       |
+|n5.m10.canonical.g6  |10       |1         |1     |0                |SUCCESS   |0.0       |
+|=====================|=========|==========|======|=================|==========|==========|
+|TOTALS                         |34        |34    |0                |11        |0.0       |
+```
+
+</details>
+
+# Comparing `.g6` graph input files
+
+The creation of the `TestTableGenerator` ([#65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)) allowed us to create new versions of the tables for `N=11` to reproduce the results produced by previous versions of the `edge-addition-planarity-suite`. This revealed an issue with the `K_{3, 3}` search graph algorithm extension, the investigation of which is detailed in [#42](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42).
+
+__MORE CONTEXT COMING SOON__
+
+
+## Script requirements
+Requires two `.g6` input files as comparands; the original context was comparing `geng` `.g6` and `geng` canonical `.g6` files (i.e. generated by calling `geng` using `-l` flag to canonically label output graphs), among other combinations.
+
+## Usage
+
+<details>
+<summary>g6_diff_finder.py help message</summary>
+
+```
+% python3 g6_diff_finder.py -h
+usage: python g6_diff_finder.py [options]
+
+Tool to help interrogate and compare two .g6 files.
+- Determines if there are duplicates in the first and second comparand .g6 files; outputs to files with paths:
+	{first_comparand_infile_dir}/results/{first_comparand_infile_name}.duplicates.out.txt
+	{second_comparand_infile_dir}/results/{second_comparand_infile_name}.duplicates.out.txt
+- Determines if there any graphs that appear in the first .g6 file that do not appear in the second .g6 file, and vice versa; outputs to files with paths:
+	{first_comparand_infile_dir}/results/graphs_in_{first_comparand_infile_name}_not_in_{second_comparand_infile_name}.g6
+	{second_comparand_infile_dir}/results/graphs_in_{second_comparand_infile_name}_not_in_{first_comparand_infile_name}.g6
+- Records graphs that occur in both files but which appear on different line numbers; outputs to a file with path:
+	{first_comparand_infile_dir}/results/graphs_in_{first_comparand_infile_name}_and_{second_comparand_infile_name}.txt
+
+options:
+  -h, --help            show this help message and exit
+  --first_comparand FIRST_COMPARAND.g6, -f FIRST_COMPARAND.g6
+                        The first .g6 file to compare.
+  --second_comparand SECOND_COMPARAND.g6, -s SECOND_COMPARAND.g6
+                        The second .g6 file to compare.
+```
+
+</details>
+
+<details>
+<summary>Example run of g6_diff_finder.py</summary>
+
+For graph order `N=7` and edgecount `M=15`, one compares the `geng` `.g6` and `geng` canonical `.g6` input files as follows:
+
+```
+% python3 g6_diff_finder.py -f n7.m15.g6 -s n7.m15.canonical.g6 
+% ls TestSupport/results/graph_generation_orchestrator/example 
+n7.m15.canonical.g6	n7.m15.g6		results
+% ls TestSupport/results/graph_generation_orchestrator/example/results
+graphs_in_n7.m15.canonical_not_in_n7.m15.g6	graphs_in_n7.m15_not_in_n7.m15.canonical.g6
+% cat TestSupport/g6_diff_finder_logs/G6DiffFinder.log 
+2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._populate_comparand_dict - Populating comparand dict from infile path 'n7.m15.g6'.
+2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._populate_comparand_dict - Populating comparand dict from infile path 'n7.m15.canonical.g6'.
+2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._output_duplicates - No duplicates present in 'n7.m15.g6'.
+2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._output_duplicates - No duplicates present in 'n7.m15.canonical.g6'.
+2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._graph_set_diff - Outputting graphs present in 'n7.m15' that aren't in 'n7.m15.canonical' to 'graphs_in_n7.m15_not_in_n7.m15.canonical.g6'.
+2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._graph_set_diff - Outputting graphs present in 'n7.m15.canonical' that aren't in 'n7.m15' to 'graphs_in_n7.m15.canonical_not_in_n7.m15.g6'.
+2024-07-24 15:34:48,159 - [INFO] - g6_diff_finder.graph_set_intersection_with_different_line_nums - No graphs present in both 'n7.m15' and 'n7.m15.canonical' that appear on different lines.
+```
+
+</details>
 
 # Running Memory Checks
 
