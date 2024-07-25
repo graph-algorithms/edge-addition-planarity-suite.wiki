@@ -1,18 +1,18 @@
 # Introduction
-After the completion of [#10](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/10), specifically in [#22](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/22), the `TestAllGraphs` functionality was restored. [#49](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/49) entailed further refinement and expansion, including the automation of various workflows. The `TestSupport` directory contains the `planaritytesting` Python package, which is comprised of modules that provide this automation support.
+A major component of adding support for `.g6` graph input files ([Epic #10](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/10)) was the restoration of the Test All Graphs functionality ([Issue #22](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/22)). [Epic #49](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/49) entailed further refinement and expansion of the Test All Graphs functionality, including the automation of various workflows. The `TestSupport` directory contains the `planaritytesting` Python package, which is comprised of modules that provide this automation support.
 
 ## Global Requirements
 1. Python 3.12+ must be installed on the system; this can be verified from the command line using `python --version` or `python3 --version`.
 2. Download and install [`Nauty`](https://pallini.di.uniroma1.it/#howtogetit) so that you have a correctly configured instance of the `geng` executable
 
-__**N.B.**__ All usage examples are with `cwd` as `edge-addition-planarity-suite/TestSupport/planaritytesting/`
+_**N.B.**_ All usage examples are with `cwd` as `edge-addition-planarity-suite/TestSupport/planaritytesting/`
 
-# Orchestrating `.g6` file generation
+# `graph_generation_orchestrator.py` - Orchestrating `.g6` file generation
 
-[#61](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/61) was satisfied by [#63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63), which introduced the first iteration of the `graph_generation_orchestrator.py` script. This script uses the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) and [`subprocess`](https://docs.python.org/3/library/subprocess.html) modules to to create a pool of threads (specifically the number of threads is how many cores the PC on which you are running the script has) and to run a blocking process on each thread that calls the Nauty `geng` executable appropriate parameterization so that for the desired graph order, the graphs for each possible edgecount are output to separate files. This script was subsequently revised in [#74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74).
+The first iteration of the `graph_generation_orchestrator.py` module was introduced in [PR #63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) to automate the generation of graphs using Nauty's `geng` ([Issue #61](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/61)). This module uses the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) and [`subprocess`](https://docs.python.org/3/library/subprocess.html) modules to to create a pool of threads (specifically the number of threads is how many cores the PC on which you are executing the code has) and to run a blocking process on each thread that calls the Nauty `geng` executable appropriate parameterization so that for the desired graph order, the graphs for each possible edgecount are output to separate files. This module was subsequently revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74).
 
 ## Script Requirements
-* Correctly configured Nauty `geng` executable
+* Correctly configured Nauty `geng` executable (see [[Global Requirements | Test-Support#Global-Requirements]])
 
 ## Usage
 
@@ -75,9 +75,9 @@ n5.m2.g6		n5.m6.g6
 ```
 </details>
 
-# Orchestrating calls to `planarity` Test All Graphs
+# `planarity_testAllGraphs_orchestrator.py` - Orchestrating calls to `planarity` Test All Graphs
 
-[#62](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/62) was also introduced in [#63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) and subsequently revised in [#74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74). The `planarity_testAllGraphs_orchestrator.py` follows the same pattern as `graph_generation_orchestrator.py` in leveraging the `multiprocessing` and `subprocess` Python modules to call an executable, in this case to call the `planarity` executable with parameterization:
+The first iteration of the `planarity_testAllGraphs_orchestrator.py` module was introduced in [PR #63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) to automate running the `planarity` Test All Graphs functionality for each graph algorithm command specifier on all graphs of a given order ([Issue #62](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/62)), and was subsequently revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74). The `planarity_testAllGraphs_orchestrator.py` module follows the same pattern as `graph_generation_orchestrator.py` in leveraging the `multiprocessing` and `subprocess` Python modules to call an executable, in this case to call the `planarity` executable with parameterization:
 
 ```
 planarity -t {command} {infile} {outfile}
@@ -172,13 +172,13 @@ n5.m4.2.out.txt			n5.m9.canonical.2.out.txt
 
 </details>
 
-# Test Table Generation
+# `test_table_generator.py` - Generating test tables from `planarity` Test All Graphs output
 
-[#65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65) introduced the `TestTableGenerator`, which compiles the `planarity` Test All Graphs results for a given graph order and algorithm command specifier.
+The `TestTableGenerator` was introduced in [PR #66](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/66) to compile the `planarity` Test All Graphs results for a given graph order and algorithm command specifier ([Issue #65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)). This module was revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74), and further updates are forthcoming to optionally incorporate the `numInvalidOK` for `K_{2, 3}` search, `K_{3, 3}` search, and `K_4` search derived by performing the edge-deletion analysis on all graphs of each edgecount ([Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80))
 
 ## Script Requirements
 * Run `planarity_testAllGraphs_orchestrator.py` to generate the `planarity` Test All Graphs output files for a given graph order and for all algorithm command specifiers
-  * __**N.B.**__ Make note of the output directory that you used; the input directory for the `TestTableGenerator` should be 
+  * _**N.B.**_ Make note of the output directory that you used; the input directory for the `TestTableGenerator` should be 
     ```
     {planarity_testAllGraphs_output_dir}/{order}/{command}`
     ```
@@ -288,12 +288,11 @@ If you wish to generate the test tables for canonical `.g6` files, you must use 
 
 </details>
 
-# Comparing `.g6` graph input files
+# `g6_diff_finder.py` - Comparing `.g6` graph input files
 
-The creation of the `TestTableGenerator` ([#65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)) allowed us to create new versions of the tables for `N=11` to reproduce the results produced by previous versions of the `edge-addition-planarity-suite`. This revealed an issue with the `K_{3, 3}` search graph algorithm extension, the investigation of which is detailed in [#42](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42).
+The creation of the `TestTableGenerator` ([Issue #65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)) allowed us to create new versions of the tables for `N=11` to reproduce the results produced by previous versions of the `edge-addition-planarity-suite`. This revealed an issue with the `K_{3, 3}` search graph algorithm extension, the investigation of which is detailed in [Epic #42](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42).
 
-__MORE CONTEXT COMING SOON__
-
+_MORE CONTEXT COMING SOON_
 
 ## Script requirements
 Requires two `.g6` input files as comparands; the original context was comparing `geng` `.g6` and `geng` canonical `.g6` files (i.e. generated by calling `geng` using `-l` flag to canonically label output graphs), among other combinations.
@@ -338,6 +337,10 @@ For graph order `N=7` and edgecount `M=15`, one compares the `geng` `.g6` and `g
 n7.m15.canonical.g6	n7.m15.g6		results
 % ls TestSupport/results/graph_generation_orchestrator/example/results
 graphs_in_n7.m15.canonical_not_in_n7.m15.g6	graphs_in_n7.m15_not_in_n7.m15.canonical.g6
+```
+
+When running the `g6_diff_finder.py` as a script, logs are output to `TestSupport/g6_diff_finder_logs/G6DiffFinder.log`:
+```
 % cat TestSupport/g6_diff_finder_logs/G6DiffFinder.log 
 2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._populate_comparand_dict - Populating comparand dict from infile path 'n7.m15.g6'.
 2024-07-24 15:34:48,158 - [INFO] - g6_diff_finder._populate_comparand_dict - Populating comparand dict from infile path 'n7.m15.canonical.g6'.
@@ -350,7 +353,192 @@ graphs_in_n7.m15.canonical_not_in_n7.m15.g6	graphs_in_n7.m15_not_in_n7.m15.canon
 
 </details>
 
-# Running Memory Checks
+# `g6_generation_and_comparison_driver.py` - Identifying discrepancies in `planarity` results for different graph sources
+
+_COMING SOON_
+
+## Script Requirements
+
+_COMING SOON_
+
+## Usage
+
+<details>
+<summary>g6_generation_and_comparison_driver.py help message</summary>
+
+```
+% python3 g6_generation_and_comparison_driver.py -h
+usage: python g6_generation_and_comparison_driver.py [options]
+
+G6 File Generation and Comparison Tool
+
+For each graph order in the specified range, a child directory of the output directory will be created named 'n{order}'. This directory will contain subdirectories:
+- graphs/
+	- For each edge-count from 0 to (N * (N - 1)) / 2, a directory is created to contain:
+	n{order}.m{num_edges}.g6
+	n{order}.m{num_edges}.canonical.g6
+	n{order}.m{num_edges}.makeg.g6 (req. planarity-backup 	path)
+	n{order}.m{num_edges}.makeg.canonical.g6 (req. planarity-backup path)
+	- results/ which will contain the diffs of these .g6  files, pairs of files:
+		- graphs_in_{first_infile}_not_in_{second_infile}.g6
+		- graphs_in_{second_infile}_not_in_{first_infile}.g6
+	These pairs should contain the same number of graphs
+- planarity_results/
+	- For each graph algorithm command specifier, there will be a subdirectory containing one subdirectory for each edge-count (0 to (N * (N - 1)) / 2), which will contain files:
+	n{order}.m{num_edges}.{command}.out.txt
+	n{order}.m{num_edges}.canonical.{command}.out.txt
+	n{order}.m{num_edges}.makeg.{command}.out.txt
+	n{order}.m{num_edges}.makeg.canonical.{command}.out.txt
+- g6_diff_finder_logs/
+	- Will contain logs for each of the following comparisons:
+	G6DiffFinder.n{order}.geng_vs_geng-canonical.log
+	G6DiffFinder.n{order}.geng_vs_makeg.log
+	G6DiffFinder.n{order}.geng_vs_makeg-canonical.log
+	G6DiffFinder.n{order}.geng-canonical_vs_makeg-canonical.log
+	G6DiffFinder.n{order}.makeg_vs_makeg-canonical.log
+
+options:
+  -h, --help            show this help message and exit
+  -g PATH_TO_GENG_EXECUTABLE, --gengpath PATH_TO_GENG_EXECUTABLE
+                        Path to nauty geng executable
+  -n X[,Y], --orders X[,Y]
+                        Order(s) of graphs for which you wish to generate .g6 files
+  -p PATH_TO_PLANARITY_EXECUTABLE, --planaritypath PATH_TO_PLANARITY_EXECUTABLE
+                        Path to planarity executable
+  -b PATH_TO_PLANARITY_BACKUP_EXECUTABLE, --planaritybackuppath PATH_TO_PLANARITY_BACKUP_EXECUTABLE
+                        Path to planarity-backup executable (optional; not public!)
+  -o OUTPUT_DIR_PATH, --outputdir OUTPUT_DIR_PATH
+                        Parent directory under which subdirectories will be created for output results. If none provided, defaults to:
+                        	TestSupport/results/g6_generation_and_comparison_driver/
+```
+
+</details>
+
+<details>
+<summary>Example run of g6_generation_and_comparison_driver.py</summary>
+
+_COMING SOON_
+
+</details>
+
+# `edge_deletion_analysis.py` - Identifying invalid "OK" results for graph search algorithm extensions
+
+_COMING SOON_
+
+## Script Requirements
+
+_COMING SOON_
+
+## Usage
+
+<details>
+<summary>edge_deletion_analysis.py help message</summary>
+
+```
+% python3 edge_deletion_analysis.py -h
+usage: python edge_deletion_analysis.py [options]
+
+Edge deletion analysis tool
+
+When given an input file, determine the type of input. If the file is a not a .g6 file, an error is raised. Otherwise, iterate over each line and create a separate .g6 file:
+	{input_file.stem}.{line_num}.g6
+And perform the following steps on each graph:
+1. Runs
+	planarity -t -ta {input_file} {infile_stem}.AdjList.out.txt
+to transform the graph to adjacency list
+2. Runs
+	planarity -s -{extension_choice} {infile_stem}.AdjList.out.txt {infile_stem}.AdjList.s.{extension_choice}.out.txt
+and report whether a subgraph homeomorphic to K_{2, 3} (extension choice is 2), K_{3, 3} (extension choice is 3), or K_4 (extension choice is 4) was found (NONEMBEDDABLE) or not (OK).
+3. If no subgraph homeomorphic to the target homeomorph was found (i.e. previous test yielded OK), run
+	planarity -s -p {infile_stem}.AdjList.out.txt {infile_stem}.AdjList.s.[po].out.txt {infile_stem}.AdjList.s.[po].obstruction.txt
+Where we run planarity if the extension choice is 3 or outerplanarity if the extension choice is 2 or 4.
+	a. If the graph is reported as planar/outerplanar, then we can be sure the target homeomorph will not be present in the graph and execution terminates.
+	b. If the graph was reported as nonplanar/nonouterplanar, examine the obstruction in 
+		{input_file}.AdjList.s.[po].obstruction.txt:
+		i. If the obstruction is homeomorphic to K_{2, 3}/K_{3, 3}/K_4, then report that the original graph contains the target homeomorph that was not found by the respective graph search extension.
+		ii. If the obstruction is homeomorphic to the other forbidden minor (K_4 for K{2, 3}, K_5 for K_{3, 3}, or K_{2, 3} for K_4) then perform the edge-deletion analysis to determine if the original graph contains a subgraph homeomorphic to the target homeomorph thatwasn't found by the corresponding graph search extension, or if the original graph doesn't contain the target homeomorph (with high confidence).
+
+options:
+  -h, --help            show this help message and exit
+  -p PATH_TO_PLANARITY_EXECUTABLE, --planaritypath PATH_TO_PLANARITY_EXECUTABLE
+                        Path to planarity executable
+  -i PATH_TO_GRAPH(s), --inputfile PATH_TO_GRAPH(s)
+                        Path to graph(s) to analyze
+  -o OUTPUT_DIR_PATH, --outputdir OUTPUT_DIR_PATH
+                        Parent directory under which subdirectory named after {infile_stem} will be created for output results. If none provided, defaults to:
+                        	TestSupport/results/edge_deletion_analysis/{infile_stem}
+  -c ALGORITHM_COMMAND, --command ALGORITHM_COMMAND
+                        Graph algorithm command specifier, either 2 (K_{2, 3} search), 3 (K_{3, 3} search), or 4 (K_4 search)
+```
+
+</details>
+
+<details>
+<summary>Example run of edge_deletion_analysis.py</summary>
+
+_COMING SOON_
+
+</details>
+
+# `test_table_generation_with_numInvalidOK.py` - Incorporating edge-deletion analysis results into test tables
+
+_COMING SOON_
+
+## Script Requirements
+
+_COMING SOON_
+
+## Usage
+
+<details>
+<summary>test_table_generation_with_numInvalidOK.py help message</summary>
+
+```
+% python3 test_table_generation_with_numInvalidOK.py -h
+usage: python test_table_generation_with_numInvalidOK.py [options]
+
+Test Table Generation including numInvalidOKs
+
+For each specified graph order:
+1. For each edgecount from 0 to (N * (N - 1))/2, runs the EdgeDeletionAnalyzer for K_{2, 3} search, K_{3, 3} search, and K_4 search to determine the numInvalidOKs for those graph algorithm extensions.
+2. For each of the supported graph algorithms, Tabulates results from running planarity's Test All Graphs functionality, incorporating the numInvalidOKs if applicable.
+
+options:
+  -h, --help            show this help message and exit
+  -p PATH_TO_PLANARITY_EXECUTABLE, --planaritypath PATH_TO_PLANARITY_EXECUTABLE
+                        Path to planarity executable. Defaults to:
+                        	{planarity_project_root}/Release/planarity
+  -n X[,Y], --orders X[,Y]
+                        Order(s) of graphs for which you wish to generate Test Tables; for commands ('2', '3', '4'), will include numInvalidOKs derived by edge-deletion analysis.
+  -g PATH_TO_GRAPH_PARENT_DIR, --graphdir PATH_TO_GRAPH_PARENT_DIR
+                        Path to parent directory containing subdirectories for each graph order, the contents of which are assumed to be .g6 files (one for each number of edges from 0 to (N * (N - 1))/2). Defaults to:
+                        	TestSupport/results/graph_generation_orchestrator/
+  -t PATH_TO_PLANARITY_OUTPUT, --planarityoutputdir PATH_TO_PLANARITY_OUTPUT
+                        Path to parent directory containing subdirectories for each graph order, the contents of which are subdirectories for each graph algorithm extension (i.e. ('p', 'd', 'o', '2', '3', '4')). Each of these directories contains the results of running planarity Test All Graphs for the given command on all graphs of a given order and number of edges. Defaults to:
+                        	TestSupport/results/planarity_testAllGraphs_orchestrator/
+                        The directories will have the form:
+                        	{planarity_output_dir}/{order}/{command}/
+                        And will contain files with names of the form:
+                        	n{order}.m{num_edges}(.makeg)?(.canonical)?.{command}.out.txt
+  -o OUTPUT_DIR_PATH, --outputdir OUTPUT_DIR_PATH
+                        Parent directory under which subdirectory named after each{order} will be created for output results. If none provided, defaults to:
+                        	TestSupport/tables/
+                        For each chosen order, output file paths have the form:
+                        	{output_dir}/{order}/n{order}.mALL.{command}.out.txt
+  -l, --canonicalfiles  Indicates .g6 input files are in canonical form
+  -m, --makegfiles      Indicates .g6 input files were generated by makeg
+```
+
+</details>
+
+<details>
+<summary>Example run of test_table_generation_with_numInvalidOK.py</summary>
+
+_COMING SOON_
+
+</details>
+
+# `planarity_leaks_orchestrator.py` - Running Memory Checks
 
 ## Introduction
 
