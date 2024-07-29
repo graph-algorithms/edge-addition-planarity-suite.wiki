@@ -431,11 +431,14 @@ _COMING SOON_
 
 # `edge_deletion_analysis.py` - Identifying invalid "OK" results for graph search algorithm extensions
 
-_COMING SOON_
+[[ G6GenerationAndComparisonDriver | Test-Support#g6_generation_and_comparison_driverpy---identifying-discrepancies-in-planarity-results-for-different-graph-sources ]] allowed us to determine for each desired graph order if there were discrepancies in the results obtained by `testAllGraphs()` for any of the graph algorithm commands when comparing the output across `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files for each edge-count. Although this tool helped us to manually find a smaller graph on which `K_{3, 3}` search erroneously reported `OK` (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2168666280)), it highlighted the need for a tool to identify which graphs in particular in a `.g6` input file were erroneously reported by `K_{3, 3}` search as `K_{3, 3}`-free.
+
+[Issue #77](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/77) outlines the requirements of this tool, which automate the steps performed in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125877392) on two candidate graphs identified in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125859942). The `EdgeDeletionAnalyzer` was introduced in [PR #78](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/78), and subsequently expanded to support testing `K_{2, 3}` search and `K_4` search (see [Issue #79](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/79) and [PR #90](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/90))
 
 ## Script Requirements
 
-_COMING SOON_
+1. The compiled `planarity` executable
+2. A `.g6` graph input file
 
 ## Usage
 
@@ -484,11 +487,20 @@ options:
 <details>
 <summary>Example run of edge_deletion_analysis.py</summary>
 
-_COMING SOON_
+For `N = 6` and `M = 13`, we report one `OK` for both `geng` `.g6` and `makeg` `.g6`, but for the `geng` canonical `.g6` and `makeg` canonical `.g6` both report both graphs are `NONEMBEDDABLE`. Therefore, we choose to run the edge-deletion analysis on `n6.m13.g6` to determine which of the two graphs was erroneously reported as `OK` by `K_{3, 3}` search:
+```
+% cat n6.m13.g6
+EV~w
+E]~w
+% python3 edge_deletion_analysis.py -p ../../Release/planarity -i ../results/graph_generation_orchestrator/6/n6.m13.g6 -c 3 
+2024-07-29 13:00:54,649 - [ERROR] - edge_deletion_analysis.analyze_transformed_graph - In '/Users/wbkboyer/git/edge-addition-planarity-suite-fork/TestSupport/results/edge_deletion_analysis/n6.m13/3/n6.m13.g6.1/n6.m13.g6.1.AdjList.out.txt', edge-deletion analysis determined that there is a K_{3, 3} that was not found by K_{3, 3} search.
+```
+
+Since the default output directory was used, one may look at the logs with path `TestSupport/results/edge_deletion_analysis/n6.m13/3/edge_deletion_analysis-n6.m13.3.log` to see the steps performed by the edge-deletion analysis to determine that the first graph in the file `EV~w` was erroneously reported as not containing a subgraph homeomorphic to `K_{3, 3}` by `K_{3, 3}` search.
 
 </details>
 
-# `test_table_generation_with_numInvalidOK.py` - Incorporating edge-deletion analysis results into test tables
+# `test_table_generation_with_numInvalidOK.py` - Incorporating edge-deletion analysis results into Test Tables
 
 _COMING SOON_
 
