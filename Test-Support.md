@@ -7,7 +7,7 @@ A major component of adding support for `.g6` graph input files ([Epic #10](http
 
 _**N.B.**_ All usage examples are with `cwd` as `edge-addition-planarity-suite/TestSupport/planaritytesting/`
 
-# `graph_generation_orchestrator.py` - Orchestrating `.g6` file generation
+# Graph Generation Orchestrator
 
 The first iteration of the `graph_generation_orchestrator.py` module was introduced in [PR #63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) to automate the generation of graphs using Nauty's `geng` ([Issue #61](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/61)). This module uses the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) and [`subprocess`](https://docs.python.org/3/library/subprocess.html) modules to to create a pool of threads (specifically the number of threads is how many cores the PC on which you are executing the code has) and to run a blocking process on each thread that calls the Nauty `geng` executable appropriate parameterization so that for the desired graph order, the graphs for each possible edgecount are output to separate files. This module was subsequently revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74).
 
@@ -75,7 +75,7 @@ n5.m2.g6		n5.m6.g6
 ```
 </details>
 
-# `planarity_testAllGraphs_orchestrator.py` - Orchestrating calls to `planarity` Test All Graphs
+# Planarity `testAllGraphs()` Orchestrator
 
 The first iteration of the `planarity_testAllGraphs_orchestrator.py` module was introduced in [PR #63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) to automate running the `planarity` Test All Graphs functionality for each graph algorithm command specifier on all graphs of a given order ([Issue #62](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/62)), and was subsequently revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74). The `planarity_testAllGraphs_orchestrator.py` module follows the same pattern as `graph_generation_orchestrator.py` in leveraging the `multiprocessing` and `subprocess` Python modules to call an executable, in this case to call the `planarity` executable with parameterization:
 
@@ -172,9 +172,9 @@ n5.m4.2.out.txt			n5.m9.canonical.2.out.txt
 
 </details>
 
-# `test_table_generator.py` - Generating test tables from `planarity` Test All Graphs output
+# Test Table Generator
 
-The `TestTableGenerator` was introduced in [PR #66](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/66) to compile the `planarity` Test All Graphs results for a given graph order and algorithm command specifier ([Issue #65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)). This module was revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74), and further updates are forthcoming to optionally incorporate the `numInvalidOK` for `K_{2, 3}` search, `K_{3, 3}` search, and `K_4` search derived by performing the edge-deletion analysis on all graphs of each edgecount ([Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80))
+`test_table_generator.py` was introduced in [PR #66](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/66) to compile the `planarity` Test All Graphs results for a given graph order and algorithm command specifier ([Issue #65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)). This module was revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74), and further updates are forthcoming to optionally incorporate the `numInvalidOK` for `K_{2, 3}` search, `K_{3, 3}` search, and `K_4` search derived by performing the edge-deletion analysis on all graphs of each edgecount ([Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80))
 
 ## Script Requirements
 * Run `planarity_testAllGraphs_orchestrator.py` to generate the `planarity` Test All Graphs output files for a given graph order and for all algorithm command specifiers
@@ -288,22 +288,24 @@ If you wish to generate the test tables for canonical `.g6` files, you must use 
 
 </details>
 
-# `g6_diff_finder.py` - Comparing `.g6` graph input files
+# `.g6` Diff Finder
 
-The creation of the [[Test Table Generator | Test-Support#test_table_generatorpy---generating-test-tables-from-planarity-test-all-graphs-output]] allowed us to create new versions of the tables for `N=11` to reproduce the results produced by previous versions of the `edge-addition-planarity-suite`. This revealed an issue with the `K_{3, 3}` search graph algorithm extension: the `planarity` Test All Graphs result summary tables created using the current `edge-addition-planarity-suite` highlighted that there were 100 more 11-vertex 20-edge graph labelled as `K_{3, 3}`-free than by the version 2.0 code ([Epic #42](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42)).
+The creation of the [[Test Table Generator | Test-Support#Test-Table-Generator ]] allowed us to create new versions of the tables for `N=11` to reproduce the results produced by previous versions of the `edge-addition-planarity-suite`. This revealed an issue with the `K_{3, 3}` search graph algorithm extension: the `planarity` Test All Graphs result summary tables created using the current `edge-addition-planarity-suite` highlighted that there were 100 more 11-vertex 20-edge graphs labelled as `K_{3, 3}`-free than by the version 2.0 code ([Epic #42](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42)).
 
-After determining that the current `edge-addition-planarity-suite` code produced the same `OK`/`NONEMBEDDABLE` results as the version 2.0 code on the same individual graphs generated by v2.0's embedded `makeg` machinery ([Commit #82233](https://github.com/graph-algorithms/edge-addition-planarity-suite/commit/82233fd387011a82a5986430e76d60a52c5df71f)), the investigation of which was documented in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125583338), we hypothesized that the 100 additional `OK`s on produced by the `edge-addition-planarity-suite` on the new Nauty `geng` `.g6` file vs. on the `makeg` `.g6` file for `K_{3, 3}` search may be explained by duplicate graphs (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2105364559) for full reasoning).
+After determining that the current `edge-addition-planarity-suite` code produced the same `OK`/`NONEMBEDDABLE` results as the version 2.0 code on the same individual graphs generated by v2.0's embedded `makeg` machinery ([Commit #82233](https://github.com/graph-algorithms/edge-addition-planarity-suite/commit/82233fd387011a82a5986430e76d60a52c5df71f)), the investigation of which was documented in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125583338), we hypothesized that the 100 additional `OK`s produced by the `edge-addition-planarity-suite` on the new Nauty `geng` `.g6` file vs. on the `makeg` `.g6` file for `K_{3, 3}` search may be explained by duplicate graphs (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2105364559) for full reasoning).
 
 The `g6_diff_finder.py` introduced in [PR #72](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/72) to satisfy the requirements of [Issue #75](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/75) was developed with the intent of comparing the `.g6` graph input files produced by Nauty's `geng` vs. those that were produced in-memory by the `makeg` machinery and answered the questions stated in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125623889); since
 
 1. There were no duplicates in the `.g6` files produced by either the old (embedded `makeg`) or new (external Nauty `geng` application) graph generation mechanisms
-2. There were graphs generated by Nauty `geng` that were not produced by `makeg` and vice versa
+2. There were graphs generated by Nauty `geng` that were not produced by `makeg`, and graphs produced by `makeg` that were not produced by Nauty `geng`
 3. There were graphs that were generated by both Nauty `geng` and `makeg` but which appeared on different line numbers in their respective `.g6` output files
 
-We concluded that the discrepancies in `K_{3, 3}` search results must be on the graphs in those set-differences.
+We concluded that the discrepancies in `K_{3, 3}` search results must be on the graphs in those set-differences, since `planarity` produces the same results on the same input graphs.
+
+Although the original context was comparing Nauty `geng` `.g6` and `makeg` `.g6` files, the discovery of the `-l` flag to generate graphs by their canonical labelling (see the [Nauty](https://pallini.di.uniroma1.it/) main page), allowed us to run the `g6_diff_finder.py` as a script to manually compare `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files.
 
 ## Script requirements
-Requires two `.g6` input files as comparands; the original context was comparing `geng` `.g6` and `geng` canonical `.g6` files (i.e. generated by calling `geng` using `-l` flag to canonically label output graphs), among other combinations.
+Requires two `.g6` input files as comparands. The expected use case is that one is comparing `.g6` files containing all graphs for a specific order (and possibly for only one edge-count) that were generated by different mechanisms, for example comparing `geng` `.g6` vs. `geng` canonical `.g6` graphs, since comparing `.g6` files for two different graph orders or for a specific graph order but two different edge-counts is not useful.
 
 ## Usage
 
@@ -361,9 +363,9 @@ When running the `g6_diff_finder.py` as a script, logs are output to `TestSuppor
 
 </details>
 
-# `g6_generation_and_comparison_driver.py` - Identifying discrepancies in `planarity` results for different graph sources
+# `.g6` Generation and Comparison Driver
 
-After implementing the [[ G6DiffFinder | Test-Support#g6_diff_finderpy---comparing-g6-graph-input-files ]] and using it to [manually compare the `.g6` files generated by Nauty's `geng` vs. `makeg`](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125792742), it became necessary to automate the systematic detection of discrepancies in the `planarity` `testAllGraphs()` `OK`/`NONEMBEDDABLE` counts for each graph algorithm command on the `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files for each edge-count to determine if there was a smaller order and edge-count than `N=8` and `M=15` where `K_{3, 3}` search erroneously reported `OK`. The specification was given in [Issue #76](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/76) and the `g6_generation_and_comparison_driver.py` was introduced in [PR #72](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/72).
+After implementing the [[ G6DiffFinder | Test-Support#g6-Diff-Finder ]] and using it to [manually compare the `.g6` files generated by Nauty's `geng` vs. `makeg`](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125792742), it became necessary to automate the systematic detection of discrepancies in the `planarity` `testAllGraphs()` `OK`/`NONEMBEDDABLE` counts for each graph algorithm command on the `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files for each edge-count to determine if there was a smaller order and edge-count than `N=8` and `M=15` where `K_{3, 3}` search erroneously reported `OK` (i.e. `K_{3, 3}` search results did not diverge before `N=8` and `M=15` when run on `geng` `.g6` vs. `makeg` `.g6`). The specification was given in [Issue #76](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/76) and the `g6_generation_and_comparison_driver.py` was introduced in [PR #72](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/72).
 
 ## Script Requirements
 
@@ -371,7 +373,6 @@ After implementing the [[ G6DiffFinder | Test-Support#g6_diff_finderpy---compari
 * The compiled `planarity` executable
 
 _**N.B.**_ The optional parameter for the path to the `planarity-backup` executable should not generally be used, as it requires one to take the `edge-addition-planarity-suite` v2.0 code and graft in the `G6WriteIterator` machinery so that one may write the graphs produced by the embedded `makeg` machinery ([Commit #82233](https://github.com/graph-algorithms/edge-addition-planarity-suite/commit/82233fd387011a82a5986430e76d60a52c5df71f)) to file. This was initially introduced to [verify that the current `edge-addition-planarity-suite` produced the same results as v2.0 on the same input](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2105364559).
-
 
 ## Usage
 
@@ -461,9 +462,9 @@ Discrepancies in planarity output results for order 6 by edge-count and algorith
 
 </details>
 
-# `edge_deletion_analysis.py` - Identifying invalid "OK" results for graph search algorithm extensions
+# Identifying invalid `OK` results for graph search algorithm extensions
 
-[[ G6GenerationAndComparisonDriver | Test-Support#g6_generation_and_comparison_driverpy---identifying-discrepancies-in-planarity-results-for-different-graph-sources ]] allowed us to determine for each desired graph order if there were discrepancies in the results obtained by `testAllGraphs()` for any of the graph algorithm commands when comparing the output across `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files for each edge-count. Although this tool helped us to manually find a smaller graph (`N=6` and `M=13`) on which `K_{3, 3}` search erroneously reported `OK` (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2168666280)), it highlighted the need for a tool to identify which graphs in particular in a `.g6` input file were erroneously reported by `K_{3, 3}` search as `K_{3, 3}`-free.
+[[ G6GenerationAndComparisonDriver | Test-Support#g6-Generation-And-Comparison-Driver ]] allowed us to determine for each desired graph order if there were discrepancies in the results obtained by `testAllGraphs()` for any of the graph algorithm commands when comparing the output across `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files for each edge-count. Although this tool helped us to manually find a smaller graph (`N=6` and `M=13`) on which `K_{3, 3}` search erroneously reported `OK` (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2168666280)), it highlighted the need for a tool to identify which graphs in particular in a `.g6` input file were erroneously reported by `K_{3, 3}` search as `K_{3, 3}`-free.
 
 [Issue #77](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/77) outlines the requirements of this tool, which automate the steps performed in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125877392) on two candidate graphs identified in [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2125859942). The `EdgeDeletionAnalyzer` was introduced in [PR #78](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/78), and subsequently expanded to support testing `K_{2, 3}` search and `K_4` search (see [Issue #79](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/79) and [PR #87](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/87)))
 
@@ -532,7 +533,7 @@ Since the default output directory was used, one may look at the logs with path 
 
 </details>
 
-# `test_table_generation_with_numInvalidOK.py` - Incorporating edge-deletion analysis results into Test Tables
+# Incorporating edge-deletion analysis results into test tables
 
 [Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80) provides the specification for the `test_table_generation_with_numInvalidOK.py` tool, which was introduced in [PR #90](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/90).
 
@@ -633,7 +634,7 @@ Now, the table produced (i.e. `TestSupport/tables/6/n6.mALL.3.out.txt`) will inc
 
 </details>
 
-# `planarity_leaks_orchestrator.py` - Running Memory Checks
+# Running Memory Checks
 
 ## Introduction
 
