@@ -592,6 +592,7 @@ options:
 
 <details>
 <summary>Example run of test_table_generation_with_numInvalidOK.py</summary>
+
 If you wish to determine the `numInvalidOK`s for each graph order `N \in [5, 7]` for `K_{3, 3}` search and have already run the `graph_generation_orchestrator.py` for orders 5 through 7, as well as the `planarity_testAllGraphs_orchestrator.py`, you only need to use  the `-n` flag to specify the range of orders and the `-c` flag to specify the algorithm command specifier (i.e. `"3"`):
 
 ```
