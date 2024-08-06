@@ -9,7 +9,7 @@ _**N.B.**_ All usage examples are with `cwd` as `edge-addition-planarity-suite/T
 
 # Graph Generation Orchestrator
 
-The first iteration of the `graph_generation_orchestrator.py` module was introduced in [PR #63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) to automate the generation of graphs using Nauty's `geng` ([Issue #61](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/61)). This module uses the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) and [`subprocess`](https://docs.python.org/3/library/subprocess.html) modules to to create a pool of threads (specifically the number of threads is how many cores the PC on which you are executing the code has) and to run a blocking process on each thread that calls the Nauty `geng` executable appropriate parameterization so that for the desired graph order, the graphs for each possible edgecount are output to separate files. This module was subsequently revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74).
+The first iteration of the `graph_generation_orchestrator.py` module was introduced in [PR #63](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/63) to automate the generation of graphs using Nauty's `geng` ([Issue #61](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/61)). This module uses the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) and [`subprocess`](https://docs.python.org/3/library/subprocess.html) modules to to create a pool of threads (specifically the number of threads is how many cores the PC on which you are executing the code has) and to run a blocking process on each thread that calls the Nauty `geng` executable appropriate parameterization so that for the desired graph order, the graphs for each possible edge-count are output to separate files. This module was subsequently revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74).
 
 ## Script Requirements
 * Correctly configured Nauty `geng` executable (see [[Global Requirements | Test-Support#Global-Requirements]])
@@ -174,7 +174,7 @@ n5.m4.2.out.txt			n5.m9.canonical.2.out.txt
 
 # Test Table Generator
 
-`test_table_generator.py` was introduced in [PR #66](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/66) to compile the `planarity` Test All Graphs results for a given graph order and algorithm command specifier ([Issue #65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)). This module was revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74), and further updates are forthcoming to optionally incorporate the `numInvalidOK` for `K_{2, 3}` search, `K_{3, 3}` search, and `K_4` search derived by performing the edge-deletion analysis on all graphs of each edgecount ([Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80))
+`test_table_generator.py` was introduced in [PR #66](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/66) to compile the `planarity` Test All Graphs results for a given graph order and algorithm command specifier ([Issue #65](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/65)). This module was revised in [PR #74](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/74), and again in [PR #90](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/90) to optionally incorporate the `numInvalidOK` for `K_{2, 3}` search, `K_{3, 3}` search, and `K_4` search derived by performing the edge-deletion analysis on all graphs of each edge-count.
 
 ## Script Requirements
 * Run `planarity_testAllGraphs_orchestrator.py` to generate the `planarity` Test All Graphs output files for a given graph order and for all algorithm command specifiers
@@ -339,7 +339,7 @@ options:
 <details>
 <summary>Example run of g6_diff_finder.py</summary>
 
-For graph order `N=7` and edgecount `M=15`, one compares the `geng` `.g6` and `geng` canonical `.g6` input files as follows:
+For graph order `N=7` and edge-count `M=15`, one compares the `geng` `.g6` and `geng` canonical `.g6` input files as follows:
 
 ```
 % python3 g6_diff_finder.py -f n7.m15.g6 -s n7.m15.canonical.g6 
@@ -462,7 +462,7 @@ Discrepancies in planarity output results for order 6 by edge-count and algorith
 
 </details>
 
-# Identifying invalid `OK` results for graph search algorithm extensions
+# Edge-deletion Analysis to identify invalid `OK`s
 
 [[ G6GenerationAndComparisonDriver | Test-Support#g6-Generation-And-Comparison-Driver ]] allowed us to determine for each desired graph order if there were discrepancies in the results obtained by `testAllGraphs()` for any of the graph algorithm commands when comparing the output across `geng` `.g6`, `geng` canonical `.g6`, `makeg` `.g6`, and `makeg` canonical `.g6` files for each edge-count. Although this tool helped us to manually find a smaller graph (`N=6` and `M=13`) on which `K_{3, 3}` search erroneously reported `OK` (see [this comment](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/42#issuecomment-2168666280)), it highlighted the need for a tool to identify which graphs in particular in a `.g6` input file were erroneously reported by `K_{3, 3}` search as `K_{3, 3}`-free.
 
@@ -533,15 +533,17 @@ Since the default output directory was used, one may look at the logs with path 
 
 </details>
 
-# Incorporating edge-deletion analysis results into test tables
+# Test Table Generation with `numInvalidOK`s from Edge-deletion Analysis
 
-[Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80) provides the specification for the `test_table_generation_with_numInvalidOK.py` tool, which was introduced in [PR #90](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/90).
+Once the [[ EdgeDeletionAnalyzer | Test-Support#Edge--deletion-Analysis-to-identify-invalid-OKs ]] was implemented, we sought to answer the question "for each of `K_{3, 3}` search, `K_{2, 3}` search, and `K_4` search, how many graphs are erroneously reported as not containing a subgraph homeomorphic to the target graph?"
+
+[Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80) provides the specification for the `test_table_generation_with_numInvalidOK.py` tool, which was introduced in [PR #90](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/90). This tool allows the user to specify the graph algorithm commands for which they wish to generate the Test Tables from the `planarity` output results with the `-c` flag; if the commands specified include `2`, `3`, and/or `4`, then edge-deletion analysis will first be run on each of these `.g6` infiles to determine the lower bound on the `numInvalidOK`s for `K_{3, 3}` search, `K_{2, 3}` search, and/or `K_4` search (only incorporated into the final table if `numInvalidOK > 0`).
 
 ## Script Requirements
 
 1. The compiled `planarity` executable
-2. The results of having run the `graph_generation_orchestrator.py` for the graph orders for which you wish to run all supported graph algorithms
-3. The results of having run the `planarity_testAllGraphs_orchestrator.py` on the `.g6` files for the each of the desired graph orders
+2. The `.g6` files produced by the `graph_generation_orchestrator.py` for each graph order
+3. The results of having run the `planarity_testAllGraphs_orchestrator.py` on the aforementioned `.g6` files (i.e. those generated for each order, partitioned by edge-count)
 
 ## Usage
 
@@ -555,7 +557,7 @@ usage: python test_table_generation_with_numInvalidOK.py [options]
 Test Table Generation including numInvalidOKs
 
 For each specified graph order:
-1. For each edgecount from 0 to (N * (N - 1))/2, runs the EdgeDeletionAnalyzer for K_{2, 3} search, K_{3, 3} search, and K_4 search to determine the numInvalidOKs for those graph algorithm extensions.
+1. For each edge-count from 0 to (N * (N - 1))/2, runs the EdgeDeletionAnalyzer for K_{2, 3} search, K_{3, 3} search, and K_4 search to determine the numInvalidOKs for those graph algorithm extensions.
 2. For each of the supported graph algorithms, Tabulates results from running planarity's Test All Graphs functionality, incorporating the numInvalidOKs if applicable.
 
 options:
@@ -565,6 +567,8 @@ options:
                         	{planarity_project_root}/Release/planarity
   -n X[,Y], --orders X[,Y]
                         Order(s) of graphs for which you wish to generate Test Tables; for commands ('2', '3', '4'), will include numInvalidOKs derived by edge-deletion analysis.
+  -c GENTABLECOMMANDS [GENTABLECOMMANDS ...], --gentablecommands GENTABLECOMMANDS [GENTABLECOMMANDS ...]
+                        List of algorithm command specifiers for which you wish to generate test tables. Defaults to ('p', 'd', 'o', '2', '3', '4')
   -g PATH_TO_GRAPH_PARENT_DIR, --graphdir PATH_TO_GRAPH_PARENT_DIR
                         Path to parent directory containing subdirectories for each graph order, the contents of which are assumed to be .g6 files (one for each number of edges from 0 to (N * (N - 1))/2). Defaults to:
                         	TestSupport/results/graph_generation_orchestrator/
