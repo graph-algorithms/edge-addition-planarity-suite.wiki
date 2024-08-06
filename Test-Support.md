@@ -535,7 +535,7 @@ Since the default output directory was used, one may look at the logs with path 
 
 # Test Table Generation with `numInvalidOK`s from Edge-deletion Analysis
 
-Once the [[ EdgeDeletionAnalyzer | Test-Support#Edge--deletion-Analysis-to-identify-invalid-OKs ]] was implemented, we sought to answer the question "for each of `K_{3, 3}` search, `K_{2, 3}` search, and `K_4` search, how many graphs are erroneously reported as not containing a subgraph homeomorphic to the target graph?"
+Once the [[ EdgeDeletionAnalyzer | Test-Support#edge-deletion-analysis-to-identify-invalid-oks ]] was implemented, we sought to answer the question "for each of `K_{3, 3}` search, `K_{2, 3}` search, and `K_4` search, how many graphs are erroneously reported as not containing a subgraph homeomorphic to the target graph?"
 
 [Issue #80](https://github.com/graph-algorithms/edge-addition-planarity-suite/issues/80) provides the specification for the `test_table_generation_with_numInvalidOK.py` tool, which was introduced in [PR #90](https://github.com/graph-algorithms/edge-addition-planarity-suite/pull/90). This tool allows the user to specify the graph algorithm commands for which they wish to generate the Test Tables from the `planarity` output results with the `-c` flag; if the commands specified include `2`, `3`, and/or `4`, then edge-deletion analysis will first be run on each of these `.g6` infiles to determine the lower bound on the `numInvalidOK`s for `K_{3, 3}` search, `K_{2, 3}` search, and/or `K_4` search (only incorporated into the final table if `numInvalidOK > 0`).
 
