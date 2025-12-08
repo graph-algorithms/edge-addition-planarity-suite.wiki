@@ -18,7 +18,7 @@ There has been successful technology transfer into other projects of this projec
 * Hagberg's [Python Wrapper](https://github.com/hagberg/planarity/)
 * The [Digraphs](https://github.com/digraphs/Digraphs) Project ([code subdir(s)](https://github.com/digraphs/Digraphs/tree/main/extern))
 * [LinKnot](http://math.ict.edu.rs:8080/webMathematica/LinkSL/cont.htm) ([bibl](http://math.ict.edu.rs:8080/webMathematica/LinkSL/bibl.htm))
-* [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](http://magma.maths.usyd.edu.au/magma/handbook/text/1877)) 
+* [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](https://magma.maths.usyd.edu.au/magma/handbook/text/1940)) 
 * [Nauty and Traces](https://pallini.di.uniroma1.it/) ([doc](http://cs.anu.edu.au/~bdm/nauty/nug.pdf), [former site](http://cs.anu.edu.au/~bdm/nauty/)) 
 
 For more information, please see the sections below:
