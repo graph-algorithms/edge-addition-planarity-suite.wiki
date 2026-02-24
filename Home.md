@@ -15,7 +15,7 @@ There has been successful technology transfer into other projects of this projec
 * [Boost](http://www.boost.org/) ([bibl](http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/bibliography.html))
 * Gleich's [MatLab-BGL Package](https://github.com/dgleich/matlab-bgl/blob/master/boyer_myrvold_planarity_test.m) uses Boost to make the planarity algorithm available to MatLab developers
 * The [RBGL Boost Interface](https://www.bioconductor.org/packages/devel/bioc/manuals/RBGL/man/RBGL.pdf) makes the planarity algorithm available to R developers 
-* Hagberg's [Python Wrapper](https://github.com/hagberg/planarity/)
+* The [Planarity Python Package](https://pypi.org/project/planarity/) originated by [Aric Hagberg](https://github.com/hagberg) has now been transferred to be a [repo in the Graph Algorithms organization](https://github.com/graph-algorithms/planarity/)
 * The [Digraphs](https://github.com/digraphs/Digraphs) Project ([code subdir(s)](https://github.com/digraphs/Digraphs/tree/main/extern))
 * [LinKnot](http://math.ict.edu.rs:8080/webMathematica/LinkSL/cont.htm) ([bibl](http://math.ict.edu.rs:8080/webMathematica/LinkSL/bibl.htm))
 * [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](https://magma.maths.usyd.edu.au/magma/handbook/text/1940)) 
