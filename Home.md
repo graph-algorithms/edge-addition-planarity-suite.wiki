@@ -8,7 +8,8 @@ This source code project provides a library for implementing graph algorithms as
 
 There has been successful technology transfer into other projects of this project's code or algorithms, including:
 
-* [Debian Linux](https://www.debian.org/) ([doc](https://packages.qa.debian.org/e/edge-addition-planarity-suite.html)) and related including Ubuntu and openSUSE (see [repology](https://repology.org/project/edge-addition-planarity-suite/versions))
+* [Debian Linux](https://www.debian.org/) ([doc](https://packages.qa.debian.org/e/edge-addition-planarity-suite.html)), openSUSE, Ubuntu and related  (see [repology](https://repology.org/project/edge-addition-planarity-suite/versions))
+* Alpine, ALT, Arch, Fedora, FreeBSD, Manjaro, and MSYS2 (see [repology](https://repology.org/project/planarity/versions))
 * [Gentoo Linux](https://www.gentoo.org/) ([doc](https://packages.gentoo.org/packages/sci-mathematics/planarity))
 * [SageMath](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html))
 * [Open Graph Drawing Framework](https://ogdf.uos.de/) ([doc](https://ogdf.uos.de/wp-content/uploads/2019/04/ogdf.pdf))
