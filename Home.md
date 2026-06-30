@@ -8,10 +8,10 @@ This source code project provides a library for implementing graph algorithms as
 
 There has been successful technology transfer into other projects of this project's code or algorithms, including:
 
-* [Debian Linux](https://www.debian.org/) ([doc](https://packages.qa.debian.org/e/edge-addition-planarity-suite.html)), openSUSE, Ubuntu and related  (see [repology](https://repology.org/project/edge-addition-planarity-suite/versions))
+* [Debian Linux](https://www.debian.org/) ([doc](https://packages.qa.debian.org/e/edge-addition-planarity-suite.html)), openSUSE ([pkg](https://software.opensuse.org/package/edge-addition-planarity-suite), [bld](https://build.opensuse.org/package/show/openSUSE:Factory/edge-addition-planarity-suite)), Ubuntu, and related  (see [repology](https://repology.org/project/edge-addition-planarity-suite/versions))
 * Alpine, ALT, Arch, Fedora, FreeBSD, Manjaro, and MSYS2 (see [repology](https://repology.org/project/planarity/versions))
 * [Gentoo Linux](https://www.gentoo.org/) ([doc](https://packages.gentoo.org/packages/sci-mathematics/planarity))
-* [SageMath](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html))
+* [SageMath](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html), [code](https://github.com/sagemath/sage/blob/develop/src/sage/graphs/planarity.pyx))
 * [Open Graph Drawing Framework](https://ogdf.uos.de/) ([doc](https://ogdf.uos.de/wp-content/uploads/2019/04/ogdf.pdf))
 * [Boost](http://www.boost.org/) ([bibl](http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/bibliography.html))
 * Gleich's [MatLab-BGL Package](https://github.com/dgleich/matlab-bgl/blob/master/boyer_myrvold_planarity_test.m) uses Boost to make the planarity algorithm available to MatLab developers
