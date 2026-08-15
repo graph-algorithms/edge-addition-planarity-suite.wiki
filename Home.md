@@ -1,10 +1,12 @@
-This source code project provides a library for implementing graph algorithms as well as implementations of several planarity-related graph algorithms.  The origin of this project is the reference implementation for the [Edge Addition Planarity Algorithm](http://dx.doi.org/10.7155/jgaa.00091), which is now the **fastest** and **simplest** linear-time method for planar graph embedding and planarity obstruction isolation (i.e. Kuratowski subgraph isolation). This project includes implementations of:
+This source code project provides a library for implementing graph algorithms as well as implementations of several planarity-related graph algorithms.  The origin of this project was to provide reference implementations for [Edge Addition Planarity-Related Algorithms](http://hdl.handle.net/1828/9918). This project includes implementations of:
 
-* the core [Edge Addition Planarity Algorithm](http://dx.doi.org/10.7155/jgaa.00091) (combinatorial planar graph embedder and planarity obstruction isolator)
+* the core [Edge Addition Planarity Algorithm](http://dx.doi.org/10.7155/jgaa.00091), which is now the **fastest** and **simplest** linear-time method for planar graph embedding and planarity obstruction isolation (i.e., Kuratowski subgraph isolation)
 * a method for [drawing planar graphs](http://dx.doi.org/10.1007/11618058_47) using visibility representations (as well as an ascii art renderer)
 * an [outerplanar graph embedder and outerplanar obstruction isolator](http://dx.doi.org/10.7155/jgaa.00268)
 * a number of [subgraph homeomorphism search algorithms](http://dx.doi.org/10.7155/jgaa.00268)
-* several useful low-level methods, such as graph depth first search (DFS), lowpoint, and planar embedding face traversal.
+* low-level methods, such as for vertex, adjacency list, and edge iteration, visitation tracking, adding/deleting edges, and mixed directed and undirected edges 
+* utility methods, such as for copying and duplicating graphs, performing depth first search (DFS), computing lowpoints, determining biconnected components, and traversing planar embedding faces.
+* graph I/O methods, such as for adjacency list and matrix formats, G6, and GraphML.
 
 There has been successful technology transfer into other projects of this project's code or algorithms, including:
 
