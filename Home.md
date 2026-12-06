@@ -16,7 +16,7 @@ There has been successful technology transfer into other projects of this projec
 * [SageMath](http://www.sagemath.org/) ([bibl](http://www.sagemath.org/development-ack.html), [code](https://github.com/sagemath/sage/blob/develop/src/sage/graphs/planarity.pyx))
 * [Open Graph Drawing Framework](https://ogdf.uos.de/) ([doc](https://ogdf.uos.de/wp-content/uploads/2019/04/ogdf.pdf))
 * [Boost](http://www.boost.org/) ([bibl](http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/bibliography.html))
-* The [Digraphs](https://github.com/digraphs/Digraphs) Project ([code subdir(s)](https://github.com/digraphs/Digraphs/tree/main/extern))
+* The [Digraphs](https://github.com/digraphs/Digraphs) Project ([code subdir(s)](https://github.com/digraphs/Digraphs/tree/main/extern), [doc](https://docs.gap-system.org/pkg/digraphs/doc/chap5.html#X7E2305528492DDC0))
 * [Magma](http://magma.maths.usyd.edu.au/magma/) ([bibl](https://web.archive.org/web/20260801174446/https://magma.maths.usyd.edu.au/magma/handbook/text/1940)) 
 * LinKnot: Knot Theory by Computer (see p. 7, 38 in [the book](http://xdel.ru/downloads/lgbooks/%28Series%20on%20Knots%20and%20Everything%20-%20Vol.%2021%29%20Slavik%20Jablan%20%26%20Radmila%20Sazdanovi%C4%87-LINKNOT%20Knot%20Theory%20by%20Computer-WS.pdf))
 * [Nauty and Traces](https://pallini.di.uniroma1.it/) ([doc](http://cs.anu.edu.au/~bdm/nauty/nug.pdf), [former site](http://cs.anu.edu.au/~bdm/nauty/)) 
